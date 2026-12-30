@@ -6,7 +6,7 @@ use powerio::{
     BranchSusceptanceFormula, ComponentId, DcPfSolution, Source, Termination,
 };
 use powerio_prob::{
-    ContingencyId, DcContingencyAction, DcContingencyDefinition,
+    ContingencyId, DcContingencyAction, DcContingencyDefinition, DcContingencyFailure,
     DcContingencyFailureKind, DcContingencyInstance, DcContingencyOutcome,
     DcContingencyReport, DcContingencyResult, DcPfInstance,
 };
@@ -48,6 +48,49 @@ fn branch_id(instance: &DcPfInstance, from: usize, to: usize) -> ComponentId {
 
 /// Run Tellegen against the exact prepared PowerIO instance and return a
 /// PowerIO solution that owns that same Arc. No network is reconstructed.
+fn connected_component_count(model: &DcModel) -> usize {
+    let mut adjacency = vec![Vec::<usize>::new(); model.n];
+    for (&from, &to) in model.br_from.iter().zip(&model.br_to) {
+        adjacency[from].push(to);
+        adjacency[to].push(from);
+    }
+
+    let mut seen = vec![false; model.n];
+    let mut components = 0;
+    for root in 0..model.n {
+        if seen[root] {
+            continue;
+        }
+        components += 1;
+        seen[root] = true;
+        let mut pending = vec![root];
+        while let Some(bus) = pending.pop() {
+            for &neighbor in &adjacency[bus] {
+                if !seen[neighbor] {
+                    seen[neighbor] = true;
+                    pending.push(neighbor);
+                }
+            }
+        }
+    }
+    components
+}
+
+fn islanding_result(case: &powerio_prob::DcContingencyCase) -> DcContingencyResult {
+    let instance = case.shared_instance().expect("islanding case was prepared");
+    let model = DcModel::from_instance(&instance).expect("Tellegen must prepare the islanded model");
+    assert!(connected_component_count(&model) > 1);
+    let failure = DcContingencyFailure::new(
+        DcContingencyFailureKind::Islanding,
+        "the outage set disconnects the case from a single DC reference island",
+    )
+    .unwrap();
+    DcContingencyResult::new(
+        case.id().clone(),
+        DcContingencyOutcome::Failed(failure),
+    )
+}
+
 fn solve_case(case: &powerio_prob::DcContingencyCase) -> DcContingencyResult {
     let instance = case.shared_instance().expect("case was prepared");
     let model = DcModel::from_instance(&instance).unwrap();
@@ -150,6 +193,21 @@ fn tellegen_consumes_powerio_dc_contingency_instances_and_reports() {
         )
         .with_label("duplicate source label"),
         DcContingencyDefinition::new(
+            ContingencyId::new("case-island").unwrap(),
+            vec![
+                DcContingencyAction::OpenBranch {
+                    branch: branch_id(&base, 1, 4),
+                },
+                DcContingencyAction::OpenBranch {
+                    branch: branch_id(&base, 4, 5),
+                },
+                DcContingencyAction::OpenBranch {
+                    branch: branch_id(&base, 4, 9),
+                },
+            ],
+        )
+        .with_label("radial island control"),
+        DcContingencyDefinition::new(
             ContingencyId::new("case-unresolved").unwrap(),
             vec![DcContingencyAction::OpenBranch {
                 branch: ComponentId::new("branch", "missing-equipment").unwrap(),
@@ -158,7 +216,7 @@ fn tellegen_consumes_powerio_dc_contingency_instances_and_reports() {
     ];
 
     let study = Arc::new(DcContingencyInstance::new(base.clone(), definitions).unwrap());
-    assert_eq!(study.cases().len(), 3);
+    assert_eq!(study.cases().len(), 4);
     assert_eq!(study.cases()[0].label(), study.cases()[1].label());
     assert_ne!(study.cases()[0].id(), study.cases()[1].id());
 
@@ -172,7 +230,9 @@ fn tellegen_consumes_powerio_dc_contingency_instances_and_reports() {
     }
     assert!(base.network().branches().iter().all(|branch| branch.in_service));
 
-    let unresolved = &study.cases()[2];
+    let island = &study.cases()[2];
+    assert!(island.is_prepared());
+    let unresolved = &study.cases()[3];
     assert!(!unresolved.is_prepared());
     let preparation_failure = unresolved.preparation_failure().unwrap();
     assert_eq!(
@@ -181,24 +241,24 @@ fn tellegen_consumes_powerio_dc_contingency_instances_and_reports() {
     );
 
     // Independent Tellegen solves produce typed PowerIO solutions against
-    // each exact case-owned input. Arrival order is deliberately reversed.
+    // each exact case-owned input. The island and unresolved outcomes remain
+    // explicit, and delivery order is deliberately different from request order.
     let results = vec![
         DcContingencyResult::new(
             unresolved.id().clone(),
             DcContingencyOutcome::Failed(preparation_failure.clone()),
         ),
+        islanding_result(island),
         solve_case(&study.cases()[1]),
         solve_case(&study.cases()[0]),
     ];
     let report = DcContingencyReport::new(Arc::clone(&study), results).unwrap();
 
-    assert_eq!(report.results().len(), 3);
-    assert_eq!(report.results()[0].contingency_id(), study.cases()[0].id());
-    assert_eq!(report.results()[1].contingency_id(), study.cases()[1].id());
-    assert_eq!(report.results()[2].contingency_id(), study.cases()[2].id());
-    assert_eq!(report.results()[0].request_position(), Some(0));
-    assert_eq!(report.results()[1].request_position(), Some(1));
-    assert_eq!(report.results()[2].request_position(), Some(2));
+    assert_eq!(report.results().len(), 4);
+    for (position, case) in study.cases().iter().enumerate() {
+        assert_eq!(report.results()[position].contingency_id(), case.id());
+        assert_eq!(report.results()[position].request_position(), Some(position));
+    }
 
     for result in &report.results()[..2] {
         let DcContingencyOutcome::Solution(solution) = result.outcome() else {
@@ -210,7 +270,11 @@ fn tellegen_consumes_powerio_dc_contingency_instances_and_reports() {
             solution.instance().network().branches().len()
         );
     }
-    let DcContingencyOutcome::Failed(failure) = report.results()[2].outcome() else {
+    let DcContingencyOutcome::Failed(island_failure) = report.results()[2].outcome() else {
+        panic!("islanding case must remain an explicit failure");
+    };
+    assert_eq!(island_failure.kind(), DcContingencyFailureKind::Islanding);
+    let DcContingencyOutcome::Failed(failure) = report.results()[3].outcome() else {
         panic!("unresolved case must remain an explicit failure");
     };
     assert_eq!(failure, preparation_failure);
