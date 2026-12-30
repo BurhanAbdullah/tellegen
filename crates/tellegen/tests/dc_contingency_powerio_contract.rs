@@ -84,6 +84,36 @@ fn solve_case(case: &powerio_prob::DcContingencyCase) -> DcContingencyResult {
         bus_injection[to] -= flow_mw;
     }
 
+    let (expected_angles_deg, expected_flows_mw): (&[f64], &[f64]) =
+        match case.id().to_string().as_str() {
+            "case-001" => (
+                &[0.0, 5.8793324347, -1.7884980755, -2.2111587230,
+                  -13.8700209573, -4.6424008531, -4.3496054937, 0.0423248968,
+                  -5.5193159219],
+                &[67.0, f64::NAN, -90.0, 85.0, -5.0, -105.0, -163.0, 58.0, -67.0],
+            ),
+            "case-002" => (
+                &[0.0, 21.1322455847, -6.6189475870, -2.2111587230,
+                  -7.9349136793, -9.4728503633, -15.3287575507, 15.2952380468,
+                  -0.3348904609],
+                &[67.0, 105.0, 15.0, 85.0, 100.0, f64::NAN, -163.0, 163.0, 38.0],
+            ),
+            other => panic!("unexpected numerical reference case {other}"),
+        };
+    for (actual, expected) in solved.va.iter().map(|angle| angle.to_degrees()).zip(expected_angles_deg) {
+        assert!((actual - expected).abs() < 1e-7, "angle mismatch for {}: {actual} vs {expected}", case.id());
+    }
+    for (row, expected) in expected_flows_mw.iter().enumerate() {
+        if expected.is_finite() {
+            assert!(
+                (branch_from[row] - expected).abs() < 1e-7,
+                "branch-flow mismatch for {} at row {row}: {} vs {expected}",
+                case.id(),
+                branch_from[row]
+            );
+        }
+    }
+
     let solution = DcPfSolution::new(
         Arc::clone(&instance),
         Termination::Converged,
