@@ -6,7 +6,7 @@ use powerio::{
     BranchSusceptanceFormula, ComponentId, DcPfSolution, Source, Termination,
 };
 use powerio_prob::{
-    ContingencyId, DcContingencyAction, DcContingencyDefinition, DcContingencyFailure,
+    ContingencyId, DcContingencyAction, DcContingencyDefinition,
     DcContingencyFailureKind, DcContingencyInstance, DcContingencyOutcome,
     DcContingencyReport, DcContingencyResult, DcPfInstance,
 };
