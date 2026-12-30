@@ -66,6 +66,21 @@ schemars = { version = "1", features = ["derive"] }
 pounce-nl = "=0.24.1"
 pounce-rs = "=0.24.1"
 
+# Qualify the unreleased shared DC-contingency contract against one coherent
+# PowerIO checkout. Patching the full package family prevents duplicate Rust
+# crate identities between powerio's git dependencies and crates.io packages.
+[patch.crates-io]
+powerio = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-archive = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-core = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-dist = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-matrix = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-prob = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-synth = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-tnd = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-tx = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+powerio-water = { git = "https://github.com/BurhanAbdullah/powerio", rev = "cdf00874f3eb9c8c6ddf34e6cc307850d27c305d" }
+
 # Shared lints, opted into per crate with `[lints] workspace = true`. Kept modest so a
 # `cargo clippy -- -D warnings` CI gate stays green: clippy's default `all`, plus guards
 # against a stray `todo!`/`dbg!` reaching a shipped build.
