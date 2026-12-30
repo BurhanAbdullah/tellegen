@@ -33,7 +33,7 @@ fn base_instance() -> DcPfInstance {
     .with_branch_susceptance_formula(FORMULA)
 }
 
-fn branch_id(instance: &DcPfInstance, from: u32, to: u32) -> ComponentId {
+fn branch_id(instance: &DcPfInstance, from: usize, to: usize) -> ComponentId {
     let branch = instance
         .network()
         .branches()
@@ -97,7 +97,7 @@ fn solve_case(case: &powerio_prob::DcContingencyCase) -> DcContingencyResult {
 
     DcContingencyResult::new(
         case.id().clone(),
-        DcContingencyOutcome::Solution(solution),
+        DcContingencyOutcome::Solution(Box::new(solution)),
     )
 }
 
