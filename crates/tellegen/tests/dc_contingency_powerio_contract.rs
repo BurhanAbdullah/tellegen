@@ -80,6 +80,11 @@ fn islanding_result(case: &powerio_prob::DcContingencyCase) -> DcContingencyResu
     let instance = case.shared_instance().expect("islanding case was prepared");
     let model = DcModel::from_instance(&instance).expect("Tellegen must prepare the islanded model");
     assert!(connected_component_count(&model) > 1);
+    let injection = committed_injection(&model, &model.gen_pg, &vec![0.0; model.n]).unwrap();
+    assert!(
+        dc_pf(&model, &injection).is_err(),
+        "Tellegen DC solver must reject a disconnected case with a nonzero isolated injection"
+    );
     let failure = DcContingencyFailure::new(
         DcContingencyFailureKind::Islanding,
         "the outage set disconnects the case from a single DC reference island",
