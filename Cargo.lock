@@ -1659,7 +1659,7 @@ dependencies = [
 [[package]]
 name = "powerio"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "num-complex",
  "powerio-archive",
@@ -1677,7 +1677,7 @@ dependencies = [
 [[package]]
 name = "powerio-archive"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "memchr",
  "powerio-core",
@@ -1687,7 +1687,7 @@ dependencies = [
 [[package]]
 name = "powerio-core"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "errno",
  "libc",
@@ -1701,7 +1701,7 @@ dependencies = [
 [[package]]
 name = "powerio-dist"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "memchr",
  "num-complex",
@@ -1718,7 +1718,7 @@ dependencies = [
 [[package]]
 name = "powerio-matrix"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "faer",
  "num-complex",
@@ -1740,7 +1740,7 @@ dependencies = [
 [[package]]
 name = "powerio-prob"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "powerio-core",
  "powerio-dist",
@@ -1754,7 +1754,7 @@ dependencies = [
 [[package]]
 name = "powerio-synth"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "powerio-tx",
  "rand",
@@ -1765,7 +1765,7 @@ dependencies = [
 [[package]]
 name = "powerio-tnd"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "num-complex",
  "powerio-core",
@@ -1779,7 +1779,7 @@ dependencies = [
 [[package]]
 name = "powerio-tx"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "lexical-core",
  "memchr",
@@ -1798,7 +1798,7 @@ dependencies = [
 [[package]]
 name = "powerio-water"
 version = "0.12.9"
-source = "git+https://github.com/BurhanAbdullah/powerio?rev=71e6ec06fca0c25acaec30331ab6c3075e920a8d#71e6ec06fca0c25acaec30331ab6c3075e920a8d"
+source = "git+https://github.com/BurhanAbdullah/powerio?rev=6f6a33812e2173b0fc638f4f1ed9a451b663bd64#6f6a33812e2173b0fc638f4f1ed9a451b663bd64"
 dependencies = [
  "powerio-core",
  "schemars",
