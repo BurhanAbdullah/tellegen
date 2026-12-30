@@ -55,7 +55,7 @@ fn solve_case(case: &powerio_prob::DcContingencyCase) -> DcContingencyResult {
     let solved = dc_pf(&model, &injection).unwrap();
 
     let network = instance.network();
-    assert_eq!(model.bus_ids, (1..=network.buses().len() as u32).collect::<Vec<_>>());
+    assert_eq!(model.bus_ids, (1..=network.buses().len()).collect::<Vec<_>>());
     assert_eq!(model.base_mva, 100.0);
 
     let mut bus_injection = vec![0.0; network.buses().len()];
