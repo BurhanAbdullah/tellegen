@@ -70,16 +70,16 @@ pounce-rs = "=0.24.1"
 # PowerIO checkout. Patching the full package family prevents duplicate Rust
 # crate identities between powerio's git dependencies and crates.io packages.
 [patch.crates-io]
-powerio = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-archive = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-core = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-dist = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-matrix = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-prob = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-synth = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-tnd = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-tx = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
-powerio-water = { git = "https://github.com/BurhanAbdullah/powerio", rev = "71e6ec06fca0c25acaec30331ab6c3075e920a8d" }
+powerio = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-archive = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-core = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-dist = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-matrix = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-prob = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-synth = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-tnd = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-tx = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
+powerio-water = { git = "https://github.com/BurhanAbdullah/powerio", rev = "6f6a33812e2173b0fc638f4f1ed9a451b663bd64" }
 
 # Shared lints, opted into per crate with `[lints] workspace = true`. Kept modest so a
 # `cargo clippy -- -D warnings` CI gate stays green: clippy's default `all`, plus guards
