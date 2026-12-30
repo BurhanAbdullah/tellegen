@@ -166,6 +166,9 @@ fn tellegen_consumes_powerio_dc_contingency_instances_and_reports() {
     assert_eq!(report.results()[0].contingency_id(), study.cases()[0].id());
     assert_eq!(report.results()[1].contingency_id(), study.cases()[1].id());
     assert_eq!(report.results()[2].contingency_id(), study.cases()[2].id());
+    assert_eq!(report.results()[0].request_position(), Some(0));
+    assert_eq!(report.results()[1].request_position(), Some(1));
+    assert_eq!(report.results()[2].request_position(), Some(2));
 
     for result in &report.results()[..2] {
         let DcContingencyOutcome::Solution(solution) = result.outcome() else {
