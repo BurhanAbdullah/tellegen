@@ -57,6 +57,8 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Verify the PowerIO dependency source
+        env:
+          TELLEGEN_POWERIO_REPOSITORY: https://github.com/BurhanAbdullah/powerio
         run: python3 .github/scripts/powerio-pin.py
       - name: Format
         run: cargo fmt --all --check
