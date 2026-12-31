@@ -10,7 +10,9 @@ import tomllib
 from pathlib import Path
 from typing import NoReturn
 
-POWERIO_REPOSITORY = "https://github.com/eigenergy/powerio.git"
+POWERIO_REPOSITORY = os.environ.get(
+    "TELLEGEN_POWERIO_REPOSITORY", "https://github.com/eigenergy/powerio.git"
+)
 POWERIO_CRATES = (
     "powerio",
     "powerio-core",
