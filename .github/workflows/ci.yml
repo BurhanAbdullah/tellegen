@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "test/dc-contingency-prob-api-current"]
   pull_request:
 
 permissions:

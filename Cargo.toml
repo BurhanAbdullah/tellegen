@@ -69,6 +69,19 @@ pounce-rs = "=0.24.1"
 # Shared lints, opted into per crate with `[lints] workspace = true`. Kept modest so a
 # `cargo clippy -- -D warnings` CI gate stays green: clippy's default `all`, plus guards
 # against a stray `todo!`/`dbg!` reaching a shipped build.
+# Isolated consumer qualification: use one exact unreleased PowerIO commit.
+[patch.crates-io]
+powerio = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-archive = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-core = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-dist = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-matrix = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-prob = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-synth = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-tnd = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-tx = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio-water = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+
 [workspace.lints.clippy]
 all = "warn"
 todo = "warn"
