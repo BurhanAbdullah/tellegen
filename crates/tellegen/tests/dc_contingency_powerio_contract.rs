@@ -234,9 +234,14 @@ fn tellegen_consumes_powerio_dc_contingency_instances_and_reports() {
 
     assert_eq!(report.results().len(), 4);
     for (position, case) in study.cases().iter().enumerate() {
-        assert_eq!(report.results()[position].contingency_id(), case.id());
-        assert_eq!(report.results()[position].request_position(), Some(position));
+        let result = &report.results()[position];
+        assert_eq!(result.contingency_id(), case.id());
+        assert_eq!(result.request_position(), Some(position));
+        assert_eq!(result.label(), case.label());
+        assert_eq!(result.actions(), case.actions());
     }
+    assert_eq!(report.results()[0].label(), Some("duplicate source label"));
+    assert_eq!(report.results()[1].label(), Some("duplicate source label"));
 
     for result in &report.results()[..2] {
         let DcContingencyOutcome::Solution(solution) = result.outcome() else {
