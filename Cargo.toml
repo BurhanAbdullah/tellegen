@@ -71,16 +71,16 @@ pounce-rs = "=0.24.1"
 # against a stray `todo!`/`dbg!` reaching a shipped build.
 # Isolated consumer qualification: use one exact unreleased PowerIO commit.
 [patch.crates-io]
-powerio = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-archive = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-core = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-dist = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-matrix = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-prob = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-synth = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-tnd = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-tx = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
-powerio-water = { git = "https://github.com/BurhanAbdullah/powerio", rev = "059b3f106380e372a70f8cb8fb00664b5b61378b" }
+powerio = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-archive = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-core = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-dist = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-matrix = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-prob = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-synth = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-tnd = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-tx = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
+powerio-water = { git = "https://github.com/BurhanAbdullah/powerio", rev = "caf15624908d1724e800b94c7ac58916de34ea29" }
 
 [workspace.lints.clippy]
 all = "warn"
