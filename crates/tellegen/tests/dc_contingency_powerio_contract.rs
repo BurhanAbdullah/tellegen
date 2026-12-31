@@ -48,46 +48,19 @@ fn branch_id(instance: &DcPfInstance, from: usize, to: usize) -> ComponentId {
 
 /// Run Tellegen against the exact prepared PowerIO instance and return a
 /// PowerIO solution that owns that same Arc. No network is reconstructed.
-fn connected_component_count(model: &DcModel) -> usize {
-    let mut adjacency = vec![Vec::<usize>::new(); model.n];
-    for (&from, &to) in model.br_from.iter().zip(&model.br_to) {
-        adjacency[from].push(to);
-        adjacency[to].push(from);
-    }
-
-    let mut seen = vec![false; model.n];
-    let mut components = 0;
-    for root in 0..model.n {
-        if seen[root] {
-            continue;
-        }
-        components += 1;
-        seen[root] = true;
-        let mut pending = vec![root];
-        while let Some(bus) = pending.pop() {
-            for &neighbor in &adjacency[bus] {
-                if !seen[neighbor] {
-                    seen[neighbor] = true;
-                    pending.push(neighbor);
-                }
-            }
-        }
-    }
-    components
-}
-
 fn islanding_result(case: &powerio_prob::DcContingencyCase) -> DcContingencyResult {
     let instance = case.shared_instance().expect("islanding case was prepared");
-    let model = DcModel::from_instance(&instance).expect("Tellegen must prepare the islanded model");
-    assert!(connected_component_count(&model) > 1);
-    let injection = committed_injection(&model, &model.gen_pg, &vec![0.0; model.n]).unwrap();
+    let error = DcModel::from_instance(&instance)
+        .expect_err("Tellegen must not combine multiple energized islands into one DC model");
     assert!(
-        dc_pf(&model, &injection).is_err(),
-        "Tellegen DC solver must reject a disconnected case with a nonzero isolated injection"
+        error
+            .to_string()
+            .contains("select one energized AC island"),
+        "unexpected island preparation error: {error}"
     );
     let failure = DcContingencyFailure::new(
         DcContingencyFailureKind::Islanding,
-        "the outage set disconnects the case from a single DC reference island",
+        "Tellegen rejected the post-outage input because it contains multiple energized AC islands",
     )
     .unwrap();
     DcContingencyResult::new(
